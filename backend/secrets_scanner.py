@@ -1,31 +1,39 @@
-import os
-
-for root, dirs, files in os.walk("sample_project"):
-    for file in files:
-        print(file)
 
 import re
 
-pattern = r"password\s*=\s*['\"].+?['\"]"
+SECRET_PATTERNS = [
+    re.compile(
+        r"""(?:password|passwd|pwd)\s*=\s*["'][^"']{3,}["']""",
+        re.IGNORECASE
+    ),
+    re.compile(
+        r"""(?:api_key|apikey|secret_key|access_token)\s*=\s*["'][^"']{3,}["']""",
+        re.IGNORECASE
+    ),
+]
 
-text = 'password = "admin123"'
-
-if re.search(pattern, text, re.IGNORECASE):
-    print("Potential hardcoded password found!")
-
-
-import re
 
 def scan_file(file_path):
-    with open(file_path, "r") as file:
-        text = file.read()
+    findings = []
 
-    pattern = r"password\s*=\s*['\"].+?['\"]"
+    try:
+        with open(file_path, "r", encoding="utf-8", errors="replace") as file:
+            lines = file.readlines()
 
-    if re.search(pattern, text, re.IGNORECASE):
-        return {
-            "message": "Potential password found",
-            "file": file_path
-        }
+        for line_number, line in enumerate(lines, start=1):
+            for pattern in SECRET_PATTERNS:
+                if pattern.search(line):
+                    findings.append({
+                        "type": "Hardcoded Secret",
+                        "severity": "HIGH",
+                        "file": str(file_path),
+                        "line": line_number,
+                        "description": "A possible hardcoded secret was detected.",
+                        "recommendation": "Store secrets in environment variables or a secure secrets manager."
+                    })
+                    break
 
-    return None
+    except OSError:
+        pass
+
+    return findings
