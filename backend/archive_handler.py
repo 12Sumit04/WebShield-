@@ -31,6 +31,7 @@ def is_supported_file(filename):
     )
 
 
+
 def extract_zip(zip_path, destination):
     destination = Path(destination).resolve()
     destination.mkdir(parents=True, exist_ok=True)
@@ -44,17 +45,15 @@ def extract_zip(zip_path, destination):
                 raise InvalidArchiveError("Too many files in archive.")
 
             total_size = 0
+            total_written = 0
             extracted_paths = set()
 
             for entry in entries:
 
                 raw_name = entry.filename
-
-                # Normalize Windows-style separators.
                 normalized_name = raw_name.replace("\\", "/")
                 relative_path = PurePosixPath(normalized_name)
 
-                # Reject unsafe paths.
                 if (
                     relative_path.is_absolute()
                     or ".." in relative_path.parts
@@ -66,20 +65,34 @@ def extract_zip(zip_path, destination):
                 if normalized_name.startswith("/"):
                     raise InvalidArchiveError("Absolute paths are not allowed.")
 
-                # Reject symbolic links.
                 unix_mode = entry.external_attr >> 16
+                file_type = stat.S_IFMT(unix_mode)
 
-                if stat.S_ISLNK(unix_mode):
-                    raise InvalidArchiveError("Symbolic links are not allowed.")
+                allowed_types = {0, stat.S_IFREG, stat.S_IFDIR}
+
+                if file_type not in allowed_types:
+                    raise InvalidArchiveError(
+                        "Special filesystem objects are not allowed."
+                    )
+
+                if entry.is_dir() and file_type == stat.S_IFREG:
+                    raise InvalidArchiveError("Invalid directory entry.")
+
+                if not entry.is_dir() and file_type == stat.S_IFDIR:
+                    raise InvalidArchiveError("Invalid file entry.")
 
                 if entry.flag_bits & 0x1:
-                    raise InvalidArchiveError("Encrypted archives are not supported.")
+                    raise InvalidArchiveError(
+                        "Encrypted archives are not supported."
+                    )
 
                 if entry.is_dir():
                     continue
 
                 if entry.file_size > MAX_FILE_SIZE:
-                    continue
+                    raise InvalidArchiveError(
+                        "A file in the archive exceeds the 1 MB limit."
+                    )
 
                 total_size += entry.file_size
 
@@ -90,31 +103,42 @@ def extract_zip(zip_path, destination):
                     ratio = entry.file_size / max(entry.compress_size, 1)
 
                     if ratio > MAX_COMPRESSION_RATIO:
-                        raise InvalidArchiveError("Suspicious compression ratio.")
+                        raise InvalidArchiveError(
+                            "Suspicious compression ratio."
+                        )
 
-                # Ignore unsupported source file types.
                 if not is_supported_file(relative_path.name):
                     continue
 
-                target_path = (destination / Path(*relative_path.parts)).resolve()
+                path_key = "/".join(relative_path.parts).casefold()
 
-                # Ensure the destination stays inside the extraction folder.
+                if any(
+                    path_key == existing
+                    or path_key.startswith(existing + "/")
+                    or existing.startswith(path_key + "/")
+                    for existing in extracted_paths
+                ):
+                    raise InvalidArchiveError(
+                        "Duplicate or conflicting archive paths."
+                    )
+
+                extracted_paths.add(path_key)
+
+                target_path = (
+                    destination / Path(*relative_path.parts)
+                ).resolve()
+
                 if os.path.commonpath(
                     [str(destination), str(target_path)]
                 ) != str(destination):
                     raise InvalidArchiveError("Unsafe extraction path.")
 
-                if target_path in extracted_paths:
-                    raise InvalidArchiveError("Duplicate archive paths.")
-
-                extracted_paths.add(target_path)
                 target_path.parent.mkdir(parents=True, exist_ok=True)
 
-                # Extract in chunks instead of using extractall().
                 written = 0
 
                 with archive.open(entry, "r") as source:
-                    with open(target_path, "wb") as output:
+                    with open(target_path, "xb") as output:
 
                         while True:
                             chunk = source.read(64 * 1024)
@@ -123,19 +147,39 @@ def extract_zip(zip_path, destination):
                                 break
 
                             written += len(chunk)
+                            total_written += len(chunk)
 
                             if written > MAX_FILE_SIZE:
-                                raise InvalidArchiveError("File exceeds size limit.")
+                                raise InvalidArchiveError(
+                                    "File exceeds size limit."
+                                )
+
+                            if total_written > MAX_TOTAL_SIZE:
+                                raise InvalidArchiveError(
+                                    "Extracted archive exceeds total size limit."
+                                )
 
                             output.write(chunk)
 
                 if written != entry.file_size:
-                    raise InvalidArchiveError("Archive file size mismatch.")
+                    raise InvalidArchiveError(
+                        "Archive file size mismatch."
+                    )
 
         return destination
 
-    except zipfile.BadZipFile:
-        raise InvalidArchiveError("Invalid ZIP archive.")
+    except (zipfile.BadZipFile, OSError, RuntimeError, NotImplementedError) as error:
+        import shutil
+        shutil.rmtree(destination, ignore_errors=True)
 
-    except (OSError, RuntimeError, NotImplementedError):
-        raise InvalidArchiveError("Unable to safely process ZIP archive.")
+        if isinstance(error, zipfile.BadZipFile):
+            raise InvalidArchiveError("Invalid ZIP archive.")
+
+        raise InvalidArchiveError(
+            "Unable to safely process ZIP archive."
+        ) from error
+
+    except Exception:
+        import shutil
+        shutil.rmtree(destination, ignore_errors=True)
+        raise

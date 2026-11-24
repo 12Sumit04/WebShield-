@@ -3,7 +3,7 @@ import tempfile
 from pathlib import Path
 
 from flask import Flask, jsonify, request
-
+from werkzeug.utils import secure_filename
 from backend.archive_handler import extract_zip, InvalidArchiveError
 from backend.project_scanner import scan_project
 from backend.scoring import calculate_risk
@@ -92,7 +92,7 @@ def scan_uploaded_project():
             summary = calculate_risk(findings)
 
             return jsonify({
-                "project_name": Path(uploaded_file.filename).stem,
+               "project_name": Path(secure_filename(uploaded_file.filename)).stem,
                 "summary": summary,
                 "findings": findings
             })
