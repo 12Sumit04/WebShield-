@@ -1,7 +1,7 @@
 
 import tempfile
 from pathlib import Path
-
+from flask_cors import CORS
 from flask import Flask, jsonify, request
 from werkzeug.utils import secure_filename
 from backend.archive_handler import extract_zip, InvalidArchiveError
