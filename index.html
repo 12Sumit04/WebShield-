@@ -1,25 +1,36 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="WebShield — clear, practical security insights for your codebase.">
+
   <title>WebShield — Find it. Understand it. Fix it.</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
+  <!-- HEADER -->
   <header class="site-header">
     <nav class="nav container" aria-label="Main navigation">
-      <a class="brand" href="#" aria-label="WebShield home">
+
+      <a class="brand" href="#home" aria-label="WebShield home">
         <span class="brand-mark">W</span>
         <span>webshield<span class="brand-period">.</span></span>
       </a>
 
-      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
-        <span></span><span></span>
+      <button class="menu-toggle" type="button"
+        aria-label="Open navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
       </button>
 
       <div class="nav-links">
@@ -28,24 +39,50 @@
         <a href="#process">How it works</a>
         <a href="#about">About</a>
       </div>
-      <a class="nav-cta" href="#scanner">Open scanner <span>↗</span></a>
+
+      <a class="nav-cta" href="#scanner">
+        Open scanner <span>↗</span>
+      </a>
+
     </nav>
   </header>
 
+
   <main>
+
+    <!-- HERO SECTION -->
     <section class="hero" id="home">
+
       <div class="container hero-grid">
+
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span> APPLICATION SECURITY, MADE CLEAR</p>
-          <h1>Find the risks.<br><em>Fix with confidence.</em></h1>
+
+          <p class="eyebrow">
+            <span class="eyebrow-line"></span>
+            APPLICATION SECURITY, MADE CLEAR
+          </p>
+
+          <h1>
+            Find the risks.<br>
+            <em>Fix with confidence.</em>
+          </h1>
+
           <p class="hero-description">
             Review your website's source code for common security weaknesses,
-            exposed secrets and risky patterns — with findings you can actually understand.
+            exposed secrets and risky patterns — with findings you can
+            actually understand.
           </p>
+
           <div class="hero-actions">
-            <a class="button button-dark" href="#scanner">Scan a project <span>↗</span></a>
-            <a class="text-link" href="#capabilities">Explore capabilities <span>→</span></a>
+            <a class="button button-dark" href="#scanner">
+              Scan a project <span>↗</span>
+            </a>
+
+            <a class="text-link" href="#capabilities">
+              Explore capabilities <span>→</span>
+            </a>
           </div>
+
           <div class="trust-row">
             <span><i class="status-dot"></i> Source-code analysis</span>
             <span class="trust-divider"></span>
@@ -53,206 +90,532 @@
             <span class="trust-divider"></span>
             <span>Clear severity levels</span>
           </div>
+
         </div>
 
-        <div class="hero-visual" aria-label="Illustrative security report preview">
-          <div class="visual-topline"><span>WEBShield / OVERVIEW</span><span>PROJECT STATUS <b>● READY</b></span></div>
+
+        <!-- ILLUSTRATIVE PREVIEW -->
+        <div class="hero-visual">
+
+          <div class="visual-topline">
+            <span>WEBSHIELD / OVERVIEW</span>
+            <span>PROJECT STATUS <b>● READY</b></span>
+          </div>
+
           <div class="visual-heading">
             <div>
               <p class="mini-label">LATEST SECURITY REVIEW</p>
               <h2>Project overview</h2>
             </div>
+
             <span class="report-date">SAMPLE REPORT</span>
           </div>
+
           <div class="risk-panel">
+
             <div class="risk-score">
               <span class="mini-label">RISK SCORE</span>
               <strong>38<span>/100</span></strong>
               <small>Needs attention</small>
             </div>
+
             <div class="risk-breakdown">
-              <div class="risk-row"><span><i class="severity critical"></i> Critical</span><b>0</b></div>
-              <div class="risk-row"><span><i class="severity high"></i> High</span><b>2</b></div>
-              <div class="risk-row"><span><i class="severity medium"></i> Medium</span><b>4</b></div>
-              <div class="risk-row"><span><i class="severity low"></i> Low</span><b>3</b></div>
+
+              <div class="risk-row">
+                <span><i class="severity critical"></i> Critical</span>
+                <b>0</b>
+              </div>
+
+              <div class="risk-row">
+                <span><i class="severity high"></i> High</span>
+                <b>2</b>
+              </div>
+
+              <div class="risk-row">
+                <span><i class="severity medium"></i> Medium</span>
+                <b>4</b>
+              </div>
+
+              <div class="risk-row">
+                <span><i class="severity low"></i> Low</span>
+                <b>3</b>
+              </div>
+
             </div>
           </div>
+
           <div class="finding-preview">
-            <div class="finding-title"><span>RECENT FINDINGS</span><span>VIEW ALL ↗</span></div>
+
+            <div class="finding-title">
+              <span>RECENT FINDINGS</span>
+              <span>VIEW ALL ↗</span>
+            </div>
+
             <div class="finding-item">
               <span class="finding-icon">!</span>
-              <div><b>Potential SQL injection</b><small>src / database / query.php</small></div>
+              <div>
+                <b>Potential SQL injection</b>
+                <small>src / database / query.php</small>
+              </div>
               <span class="tag tag-high">HIGH</span>
             </div>
+
             <div class="finding-item">
-              <span class="finding-icon muted">⌁</span>
-              <div><b>Exposed credential pattern</b><small>config / settings.js</small></div>
+              <span class="finding-icon muted">!</span>
+              <div>
+                <b>Exposed credential pattern</b>
+                <small>config / settings.js</small>
+              </div>
               <span class="tag tag-medium">MEDIUM</span>
             </div>
+
           </div>
-          <p class="visual-note">Illustrative interface preview · sample data</p>
+
+          <p class="visual-note">
+            Illustrative interface preview · sample data
+          </p>
+
         </div>
+
       </div>
+
       <div class="hero-bottom container">
         <span>SECURITY SHOULD BE UNDERSTANDABLE.</span>
         <span>BUILT FOR DEVELOPERS & SMALL TEAMS</span>
       </div>
+
     </section>
 
+
+    <!-- SCANNER SECTION -->
     <section class="scanner-section" id="scanner">
+
       <div class="container scanner-layout">
+
         <div class="scanner-intro">
-          <p class="eyebrow"><span class="eyebrow-line"></span> START WITH YOUR CODE</p>
-          <h2>A clearer view<br>of your <em>security.</em></h2>
-          <p>Upload a compressed project archive to check for selected source-code security issues.</p>
+
+          <p class="eyebrow">
+            <span class="eyebrow-line"></span>
+            START WITH YOUR CODE
+          </p>
+
+          <h2>
+            A clearer view<br>
+            of your <em>security.</em>
+          </h2>
+
+          <p>
+            Upload a compressed project archive to check for selected
+            source-code security issues.
+          </p>
+
           <ul class="check-list">
             <li><span>✓</span> Review common vulnerability patterns</li>
             <li><span>✓</span> Identify potentially exposed secrets</li>
             <li><span>✓</span> Prioritise findings by severity</li>
           </ul>
+
         </div>
 
-        <form class="upload-card" id="upload-form">
+
+        <!-- UPLOAD CARD -->
+        <div class="upload-card" id="upload-form">
+
           <div class="upload-card-head">
-            <div><span class="mini-label">NEW SECURITY REVIEW</span><h3>Upload project archive</h3></div>
+            <div>
+              <span class="mini-label">NEW SECURITY REVIEW</span>
+              <h3>Upload project archive</h3>
+            </div>
+
             <span class="upload-step">01 / 02</span>
           </div>
-          <label class="drop-zone" for="project-file">
+
+
+          <div class="drop-zone" id="uploadBox">
+
             <span class="upload-symbol">↑</span>
+
             <strong>Choose a ZIP file to get started</strong>
-            <span class="drop-subtitle">or drag and drop your project archive here</span>
-            <span class="file-button">Browse files</span>
-            <span class="file-name" id="file-name">ZIP files only · Maximum 20 MB</span>
-          </label>
-          <input id="project-file" type="file" accept=".zip,application/zip">
-          <div class="upload-footer">
-            <span><span class="lock-symbol">⌑</span> Files are used for security analysis</span>
-            <button class="button button-dark" type="button" id="scan-button">Continue <span>→</span></button>
+
+            <span class="drop-subtitle">
+              or drag and drop your project archive here
+            </span>
+
+            <button type="button" class="file-button" id="browseButton">
+              Browse files
+            </button>
+
+            <span class="file-name" id="fileInfo">
+              ZIP files only · Maximum 20 MB
+            </span>
+
           </div>
-          <p class="form-message" id="form-message" aria-live="polite">Interface preview only — connect this form to your scanner API to run a real scan.</p>
-        </form>
+
+          <input
+            type="file"
+            id="fileInput"
+            accept=".zip,application/zip"
+            hidden
+          >
+
+          <div class="upload-footer">
+
+            <span>
+              <span class="lock-symbol">▣</span>
+              Files are used for security analysis
+            </span>
+
+            <button
+              class="button button-dark"
+              type="button"
+              id="scanButton"
+              disabled
+            >
+              Continue <span>→</span>
+            </button>
+
+          </div>
+
+          <p class="form-message" id="errorMessage" aria-live="polite">
+            Select a ZIP archive to begin your security review.
+          </p>
+
+        </div>
+
       </div>
+
     </section>
 
-    <section class="capabilities section-pad" id="capabilities">
+
+    <!-- RESULTS SECTION -->
+    <section class="scanner-section" id="results">
+
       <div class="container">
+
         <div class="section-heading">
-          <div><p class="eyebrow"><span class="eyebrow-line"></span> WHAT WE LOOK FOR</p><h2>Security insights, <em>without the noise.</em></h2></div>
-          <p>Focus on the issues that matter. Review each result, understand why it was flagged and decide what to fix next.</p>
+          <div>
+            <p class="eyebrow">
+              <span class="eyebrow-line"></span>
+              SECURITY REPORT
+            </p>
+
+            <h2>Scan <em>results.</em></h2>
+          </div>
+
+          <p id="projectName">
+            Your project report will appear here after scanning.
+          </p>
         </div>
-        <div class="capability-grid">
-          <article class="capability-card">
-            <span class="card-number">01</span><span class="line-icon">⌘</span>
-            <h3>Code vulnerabilities</h3>
-            <p>Highlight suspicious patterns associated with injection, cross-site scripting and unsafe command execution.</p>
-            <a href="#scanner">Explore scan types <span>↗</span></a>
-          </article>
-          <article class="capability-card">
-            <span class="card-number">02</span><span class="line-icon">◇</span>
-            <h3>Exposed secrets</h3>
-            <p>Look for credential-like strings and sensitive values that may have been left in project files.</p>
-            <a href="#scanner">Explore scan types <span>↗</span></a>
-          </article>
-          <article class="capability-card">
-            <span class="card-number">03</span><span class="line-icon">▤</span>
-            <h3>Prioritised reports</h3>
-            <p>Organise findings by severity so developers can focus on the most important issues first.</p>
-            <a href="#process">How reports work <span>↗</span></a>
-          </article>
+
+
+        <div class="upload-card">
+
+          <div class="upload-card-head">
+            <div>
+              <span class="mini-label">ANALYSIS STATUS</span>
+              <h3 id="scanStatus">WAITING FOR SCAN</h3>
+            </div>
+
+            <span class="upload-step">WEBShield REPORT</span>
+          </div>
+
+
+          <!-- SUMMARY -->
+          <div class="risk-panel">
+
+            <div class="risk-score">
+              <span class="mini-label">RISK SCORE</span>
+
+              <strong>
+                <span id="riskScore" style="color: inherit; font-size: inherit;">—</span>
+                <span>/100</span>
+              </strong>
+
+              <small id="riskLevel">Awaiting results</small>
+            </div>
+
+            <div class="risk-breakdown">
+
+              <div class="risk-row">
+                <span>Total findings</span>
+                <b id="totalFindings">—</b>
+              </div>
+
+              <div class="risk-row">
+                <span>High severity</span>
+                <b id="highCount">—</b>
+              </div>
+
+              <div class="risk-row">
+                <span>Medium severity</span>
+                <b id="mediumCount">—</b>
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- FINDINGS TABLE -->
+          <div style="margin-top: 30px; overflow-x: auto;">
+
+            <h3 style="font-family: Georgia, serif; font-weight: 500;">
+              Detected vulnerabilities
+            </h3>
+
+            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 12px;">
+
+              <thead>
+                <tr style="border-bottom: 1px solid #d9d5ca;">
+                  <th style="padding: 13px 8px;">Finding</th>
+                  <th style="padding: 13px 8px;">Severity</th>
+                  <th style="padding: 13px 8px;">File</th>
+                  <th style="padding: 13px 8px;">Line</th>
+                </tr>
+              </thead>
+
+              <tbody id="findingsBody">
+
+                <tr>
+                  <td colspan="4" class="empty-state" style="padding: 20px 8px;">
+                    No scan results available yet.
+                  </td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+
+          <!-- RECOMMENDATIONS -->
+          <div style="margin-top: 35px;">
+
+            <span class="mini-label">RECOMMENDED ACTIONS</span>
+
+            <h3 style="font-family: Georgia, serif; font-weight: 500;">
+              Remediation guidance
+            </h3>
+
+            <div id="recommendationsList">
+              <p style="color: #77776e; font-size: 12px;">
+                Recommendations will appear after your project is scanned.
+              </p>
+            </div>
+
+          </div>
+
         </div>
+
       </div>
+
     </section>
 
-    <section class="process-section section-pad" id="process">
+
+    <!-- CAPABILITIES -->
+    <section class="capabilities section-pad" id="capabilities">
+
       <div class="container">
-        <div class="process-heading">
-          <p class="eyebrow"><span class="eyebrow-line"></span> A SIMPLE WORKFLOW</p>
-          <h2>From upload to <em>actionable insight.</em></h2>
+
+        <div class="section-heading">
+
+          <div>
+            <p class="eyebrow">
+              <span class="eyebrow-line"></span>
+              WHAT WE LOOK FOR
+            </p>
+
+            <h2>
+              Security insights,
+              <em>without the noise.</em>
+            </h2>
+          </div>
+
+          <p>
+            Focus on the issues that matter. Review each result,
+            understand why it was flagged and decide what to fix next.
+          </p>
+
         </div>
-        <div class="steps-grid">
-          <article class="step"><span>01</span><h3>Upload</h3><p>Add your project as a ZIP archive.</p></article>
-          <article class="step"><span>02</span><h3>Analyse</h3><p>WebShield checks supported files for selected risk patterns.</p></article>
-          <article class="step"><span>03</span><h3>Review</h3><p>Inspect findings, affected files and severity levels.</p></article>
-          <article class="step"><span>04</span><h3>Improve</h3><p>Use the report to guide your security fixes.</p></article>
+
+
+        <div class="capability-grid">
+
+          <article class="capability-card">
+            <span class="card-number">01</span>
+            <span class="line-icon">⌘</span>
+
+            <h3>Code vulnerabilities</h3>
+
+            <p>
+              Highlight suspicious patterns associated with injection,
+              cross-site scripting and unsafe command execution.
+            </p>
+
+            <a href="#scanner">
+              Explore scan types <span>↗</span>
+            </a>
+          </article>
+
+
+          <article class="capability-card">
+            <span class="card-number">02</span>
+            <span class="line-icon">◇</span>
+
+            <h3>Exposed secrets</h3>
+
+            <p>
+              Look for credential-like strings and sensitive values
+              that may have been left in project files.
+            </p>
+
+            <a href="#scanner">
+              Explore scan types <span>↗</span>
+            </a>
+          </article>
+
+
+          <article class="capability-card">
+            <span class="card-number">03</span>
+            <span class="line-icon">▤</span>
+
+            <h3>Prioritised reports</h3>
+
+            <p>
+              Organise findings by severity so developers can focus
+              on the most important issues first.
+            </p>
+
+            <a href="#process">
+              How reports work <span>↗</span>
+            </a>
+          </article>
+
         </div>
+
       </div>
+
     </section>
 
-    <section class="closing-section" id="about">
-      <div class="container closing-inner">
-        <div><p class="eyebrow">WEBShield</p><h2>Build with care.<br><em>Ship with confidence.</em></h2></div>
-        <a class="button button-light" href="#scanner">Start a security review <span>↗</span></a>
+
+    <!-- PROCESS -->
+    <section class="process-section section-pad" id="process">
+
+      <div class="container">
+
+        <div class="process-heading">
+
+          <p class="eyebrow">
+            <span class="eyebrow-line"></span>
+            A SIMPLE WORKFLOW
+          </p>
+
+          <h2>
+            From upload to
+            <em>actionable insight.</em>
+          </h2>
+
+        </div>
+
+
+        <div class="steps-grid">
+
+          <article class="step">
+            <span>01</span>
+            <h3>Upload</h3>
+            <p>Add your project as a ZIP archive.</p>
+          </article>
+
+          <article class="step">
+            <span>02</span>
+            <h3>Analyse</h3>
+            <p>WebShield checks supported files for selected risk patterns.</p>
+          </article>
+
+          <article class="step">
+            <span>03</span>
+            <h3>Review</h3>
+            <p>Inspect findings, affected files and severity levels.</p>
+          </article>
+
+          <article class="step">
+            <span>04</span>
+            <h3>Improve</h3>
+            <p>Use the report to guide your security fixes.</p>
+          </article>
+
+        </div>
+
       </div>
+
     </section>
+
+
+    <!-- CLOSING -->
+    <section class="closing-section" id="about">
+
+      <div class="container closing-inner">
+
+        <div>
+          <p class="eyebrow">WEBSHIELD</p>
+
+          <h2>
+            Build with care.<br>
+            <em>Ship with confidence.</em>
+          </h2>
+        </div>
+
+        <a class="button button-light" href="#scanner">
+          Start a security review <span>↗</span>
+        </a>
+
+      </div>
+
+    </section>
+
   </main>
 
+
+  <!-- FOOTER -->
   <footer class="footer">
+
     <div class="container footer-inner">
-      <a class="brand footer-brand" href="#"><span class="brand-mark">W</span><span>webshield<span class="brand-period">.</span></span></a>
+
+      <a class="brand footer-brand" href="#home">
+        <span class="brand-mark">W</span>
+        <span>webshield<span class="brand-period">.</span></span>
+      </a>
+
       <p>Security insights for a safer web.</p>
-      <span>© 2026 WebShield. Built for learning and security awareness.</span>
+
+      <span>
+        © 2026 WebShield. Built for learning and security awareness.
+      </span>
+
     </div>
+
   </footer>
 
+
+  <!-- MOBILE NAVIGATION -->
   <script>
-    const fileInput = document.getElementById('project-file');
-    const fileName = document.getElementById('file-name');
-    const scanButton = document.getElementById('scan-button');
-    const formMessage = document.getElementById('form-message');
-    const dropZone = document.querySelector('.drop-zone');
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
 
-    fileInput.addEventListener('change', () => {
-      const file = fileInput.files[0];
-      if (!file) return;
-      if (!file.name.toLowerCase().endsWith('.zip')) {
-        fileName.textContent = 'Please select a .zip archive.';
-        fileInput.value = '';
-        return;
-      }
-      if (file.size > 20 * 1024 * 1024) {
-        fileName.textContent = 'File exceeds the 20 MB limit.';
-        fileInput.value = '';
-        return;
-      }
-      fileName.textContent = file.name;
-      formMessage.textContent = 'File selected. Connect the Continue button to your backend scan endpoint.';
-    });
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
 
-    ['dragenter', 'dragover'].forEach(eventName => {
-      dropZone.addEventListener(eventName, event => {
-        event.preventDefault();
-        dropZone.classList.add('dragging');
-      });
-    });
-    ['dragleave', 'drop'].forEach(eventName => {
-      dropZone.addEventListener(eventName, event => {
-        event.preventDefault();
-        dropZone.classList.remove('dragging');
-      });
-    });
-    dropZone.addEventListener('drop', event => {
-      const file = event.dataTransfer.files[0];
-      if (!file) return;
-      const transfer = new DataTransfer();
-      transfer.items.add(file);
-      fileInput.files = transfer.files;
-      fileInput.dispatchEvent(new Event('change'));
-    });
-
-    scanButton.addEventListener('click', () => {
-      if (!fileInput.files.length) {
-        formMessage.textContent = 'Choose a ZIP archive first.';
-        return;
-      }
-      formMessage.textContent = 'Frontend selection is ready. The real scan requires a backend API connection.';
-    });
-
-    const menuToggle = document.querySelector('.menu-toggle');
-    const navLinks = document.querySelector('.nav-links');
-    menuToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
     });
   </script>
+
+
+  <!-- EXTERNAL BACKEND INTEGRATION -->
+  <script src="script.js"></script>
+
 </body>
 </html>
